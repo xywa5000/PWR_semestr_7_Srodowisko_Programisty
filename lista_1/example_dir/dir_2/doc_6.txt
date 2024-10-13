@@ -1,0 +1,4 @@
+b a
+ba bc
+ab ac
+ca cb
