@@ -17,7 +17,7 @@ temp_file=$(mktemp)
 
 # Znajdowanie wszystkich plików  i zapis słów do pliku
 find "$1" -type f | while read -r file; do
-    tr -cs '[:alpha:]' '[\n*]' < "$file" | tr '[:upper:]' '[:lower:]' | sort -u | while read -r word; do
+    tr -cs '[:alpha:]' '[\n*]' < "$file" | sort -u | while read -r word; do
         echo "$word $file" >> "$temp_file"
     done
 done

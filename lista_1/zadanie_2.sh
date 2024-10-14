@@ -14,9 +14,9 @@ fi
 
 # Znajdowanie wszystkich plików tekstowych (regularnych plików)
 find "$1" -type f | while read -r file; do
-    # Odczyt pliku
-    tr -cs '[:alpha:]' '[\n*]' < "$file" | tr '[:upper:]' '[:lower:]'
+    # Odczyt pliku - rozdzielenie słów, ale bez zmiany liter
+    tr -cs '[:alpha:]' '[\n*]' < "$file"
     # Dodanie pustej linii po każdym pliku
     echo
-# Wypisanie wszytskiego poza dodawanymi pustymi liniami
+# Wypisanie wszystkiego poza dodawanymi pustymi liniami
 done | sort | uniq -c | sort -nr | head -n -1
