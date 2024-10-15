@@ -1,33 +1,44 @@
 #!/bin/bash
 
-# Sprawdzenie argumentów
-if [ $# -ne 1 ]; then
-    echo "Użycie: $0 <ścieżka do katalogu>"
-    exit 1
+# Sprawdzenie, czy podano argument (ścieżkę do katalogu)
+if [ -z "$1" ]; then
+  echo "Użycie: $0 <ścieżka do katalogu>"
+  exit 1
 fi
 
-# Czy podano katalog
-if [ ! -d "$1" ]; then
-    echo "Błąd: $1 nie jest katalogiem"
-    exit 1
-fi
+# Przypisanie ścieżki do katalogu z argumentu
+DIR="$1"
 
-# Znajdowanie wszystkich plików tekstowych (regularnych plików)
-find "$1" -type f | while read -r file; do
-    # Dla każdego pliku przechodzimy przez każdą linię
-    while IFS= read -r line; do
-        # Zamiana wszystkich znaków nie będących literami na spacje, aby poprawnie rozdzielić słowa
-        words=$(echo "$line" | tr -cs '[:alnum:]' '[\n*]')
-        
-        # Sprawdzamy, czy każde słowo występuje więcej niż raz w tej samej linii
-        repeated_words=$(echo "$words" | sort | uniq -c | awk '$1 > 1 {print $2}')
-        
-        if [ -n "$repeated_words" ]; then
-            # Jeśli są powtórzone słowa, drukujemy wiersz, nazwę pliku i powtarzające się słowa
-            echo "Plik: $file"
-            echo "Wiersz: $line"
-            echo "Powtarzające się słowa: $repeated_words"
-            echo ""
-        fi
-    done < "$file"
+# Funkcja do sprawdzania powtarzających się słów w linii
+check_line() {
+  local line="$1"
+  local file_path="$2"
+
+  # Tworzenie tablicy dla słów
+  declare -A word_count
+
+  # Iteracja przez słowa w linii
+  for word in $line; do
+    ((word_count["$word"]++))
+  done
+
+  # Sprawdzenie, czy jakieś słowo się powtarza
+  repeated_words=()
+  for word in "${!word_count[@]}"; do
+    if [ "${word_count[$word]}" -gt 1 ]; then
+      repeated_words+=("$word")
+    fi
+  done
+
+  # Jeśli znaleziono powtarzające się słowa, wypisz wynik
+  if [ ${#repeated_words[@]} -gt 0 ]; then
+    echo "$file_path ${repeated_words[*]}: $line"
+  fi
+}
+
+# Znajdowanie plików i iteracja przez każdy plik regularny
+find "$DIR" -type f | while read -r file; do
+  while IFS= read -r line; do
+    check_line "$line" "$file"
+  done < "$file"
 done
