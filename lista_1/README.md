@@ -48,6 +48,74 @@ example_dir
 
 W plikach znajduje się 12 słów: *a, b, c, aa, bb, cc, ab, ac, ba, bc, ca, cb*.
 
+doc_1.txt:
+
+```
+a b c
+```
+
+doc_2.txt:
+
+```
+a ab ac
+a bc ba
+```
+
+doc_3.txt:
+
+```
+b b
+ca
+cb
+b
+```
+
+doc_4.txt:
+
+```
+aa bb cc
+a b c
+```
+
+doc_5.txt:
+
+```
+c c ca
+```
+
+doc_6.txt:
+
+```
+b a
+ba bc
+ab ac
+ca cb
+```
+
+doc_7.txt:
+
+```
+aa b
+bb c 
+cc a 
+```
+
+doc_8.txt:
+
+```
+bc ca ab
+```
+
+doc_9.txt:
+
+```
+a a b b c bc
+ac ab
+
+cc
+bb
+```
+
 ## Uruchamianie
 
 Jeśli pliki w repozytorium nie są w fomacie linuxowym należy je przekonwertować:
