@@ -4,17 +4,31 @@
 
 ## Zadania
 
+Wszytskie skrypty napisane są w bashu. Dla każdego należy przy uruchamianiu podać folder jako argument.
+
 ### Zadanie 1.
+
+Drukowanie wszystkich plików regularnych w podanym folderze i podfolderach.
 
 ### Zadanie 2.
 
+Zlicza sumaryczną liczbę wystąpień słów we wszytskich plikach.
+
 ### Zadanie 3.
+
+Dla każdego słowa drukuje liczbę plików w którym ono występuje.
 
 ### Zadanie 4.
 
+Dla każdego słowa wyświetla ścieżkę do pliku i linię w któryej występuje
+
 ### Zadanie 5.
 
+Zmienia wybrany znak na inny we wszystkich słowach we wszystkich plikach.
+
 ### Zadanie 6.
+
+Drukuje słowa występujące więcej niż raz w jednej linii razem z linią oraz ścieżką do pliku.
 
 ## Folder testowy
 
