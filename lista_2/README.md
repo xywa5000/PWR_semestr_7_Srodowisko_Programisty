@@ -1,6 +1,6 @@
 ## PWR_SEMESTR_7_SRODOWISKO_PROGRAMISTY
 
-# Lista 1.
+# Lista 2.
 
 ## Zadania
 
@@ -239,3 +239,7 @@ Celem zadania jest pokazanie jak działa przeglądanie historii repozytorium.
     ```
 
 ## Folder testowy
+
+Wszystkie dane testowe znajdują się w repozytorium studenckim SVN. W folderze **sp_lista_2** znajduje się podfolder **reports**, który zawiera rozwiązania w formacie ***.casst**. Wszytskie inne pliki, to pliki testowe.
+
+Nalezy zaznaczyć, że do listy drugiej nie są wymagane żadne zewnętrze pliki testowe, więc instrukcje w opisach zadań są wystarczające do zrozumienia sensu rozwiązań.
