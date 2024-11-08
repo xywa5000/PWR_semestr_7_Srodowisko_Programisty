@@ -105,7 +105,7 @@ svn commit -m "Dodanie skryptu"
 ```
 svn propset svn:executable on skrypt.sh
 svn commit -m "Ustawienie svn:executable na skrypcie"
-ls -l skrypt.sh
+svn proplist skrypt.sh
 ```
 
 3. Usunięcie własności **svn:executable** i sprawdzenie uprawnień:
@@ -113,7 +113,7 @@ ls -l skrypt.sh
 ```
 svn propdel svn:executable skrypt.sh
 svn commit -m "Usunięcie svn:executable ze skryptu"
-ls -l skrypt.sh
+svn proplist skrypt.sh
 ```
 
 ### Zadanie 4.
