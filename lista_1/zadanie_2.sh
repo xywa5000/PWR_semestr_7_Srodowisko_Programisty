@@ -19,4 +19,4 @@ find "$1" -type f | while read -r file; do
     # Dodanie pustej linii po każdym pliku
     echo
 # Wypisanie wszystkiego poza dodawanymi pustymi liniami
-done | sort | uniq -c | sort -nr | head -n -1
+done | sort | uniq -c | sort -nr
