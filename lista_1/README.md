@@ -11,7 +11,7 @@ Wszytskie skrypty napisane są w bashu. Dla każdego należy przy uruchamianiu p
 Drukowanie wszystkich plików regularnych w podanym folderze i podfolderach.
 
 ```
-$ ./zadanie_1.sh ./example_dir/
+$ ./zadanie_L1_Z1.sh ./example_dir/
 ./example_dir/dir_1/doc_3.txt
 ./example_dir/dir_1/doc_4.txt
 ./example_dir/dir_2/doc_5.txt
@@ -28,7 +28,7 @@ $ ./zadanie_1.sh ./example_dir/
 Zlicza sumaryczną liczbę wystąpień słów we wszytskich plikach.
 
 ```
-$ ./zadanie_2.sh ./example_dir/
+$ ./zadanie_L1_Z2.sh ./example_dir/
       9 b
       8 a
       6 c
@@ -48,7 +48,7 @@ $ ./zadanie_2.sh ./example_dir/
 Dla każdego słowa drukuje liczbę plików w którym ono występuje.
 
 ```
-$ ./zadanie_3.sh ./example_dir/
+$ ./zadanie_L1_Z3.sh ./example_dir/
 a: 6 plików
 aa: 2 plików
 ab: 4 plików
@@ -68,7 +68,7 @@ cc: 3 plików
 Dla każdego słowa wyświetla ścieżkę do pliku i linię w któryej występuje.
 
 ```
-$ ./zadanie_4.sh ./example_dir/
+$ ./zadanie_L1_Z4.sh ./example_dir/
 a: ./example_dir/dir_1/doc_4.txt:2:a b c
 a: ./example_dir/dir_2/doc_6.txt:1:b a
 a: ./example_dir/dir_2/doc_7.txt:3:cc a
@@ -123,9 +123,9 @@ Zmienia wybrany znak na inny we wszystkich słowach we wszystkich plikach.
 
 ```
 # Domyślnie zmiana z 'a' na 'A'
-$ ./zadanie_5.sh ./example_dir/
+$ ./zadanie_L1_Z5.sh ./example_dir/
 # Sam skrypt nic nie wyświetla. Rezultat możemy sprawdzić za pomocą zadanie_2.sh
-$ ./zadanie_2.sh ./example_dir/
+$ ./zadanie_L1_Z2.sh ./example_dir/
       9 b
       8 A
       6 c
@@ -145,7 +145,7 @@ $ ./zadanie_2.sh ./example_dir/
 Drukuje słowa występujące więcej niż raz w jednej linii razem z linią oraz ścieżką do pliku.
 
 ```
-$ ./zadanie_6.sh ./example_dir/
+$ ./zadanie_L1_Z6.sh ./example_dir/
 ./example_dir/dir_1/doc_3.txt b: b b
 ./example_dir/dir_2/doc_5.txt c: c c ca
 ./example_dir/dir_3/dir_4/doc_9.txt b a: a a b b c bc
