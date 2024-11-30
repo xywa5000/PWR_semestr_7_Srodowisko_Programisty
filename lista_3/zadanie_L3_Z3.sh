@@ -20,10 +20,10 @@ fi
 if [ -d "$TMP_DIR" ]; then
     rm -rf "$TMP_DIR"
 fi
-mkdir "$TMP_DIR"
+# mkdir "$TMP_DIR"
 
 echo "Pobieranie plików z SVN z rewizji $REVISION..."
-svn checkout -r $REVISION "$REPO_URL" "$TMP_DIR" > /dev/null 2>&1
+svn export -r $REVISION "$REPO_URL" "$TMP_DIR" > /dev/null 2>&1
 if [ $? -ne 0 ]; then
     echo "ERROR: nie pobrano plikow z SVN"
     exit 1
