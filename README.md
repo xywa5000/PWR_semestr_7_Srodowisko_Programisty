@@ -11,3 +11,11 @@ Skrypty w bashu do przeglądania drzew folderów oraz przeglądania i modyfikowa
 ### Lista 2.
 
 Obsługa svn - systemu kontroli wersji - rozwiązywanie konfliktów, nadawanie uprawnień, przeglądanie poprzednich wersji.
+
+### Lista 3.
+
+Zaawansowana obsługa SVN'a, współtworzenie projektu. Obsługa poprzednich wersji danego repozytorium.
+
+### Lista 4.
+
+Zaawansowana obsługa GIT'a, współtworzenie projektu. Konwersja repozytorium z SVN na GIT.
