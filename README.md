@@ -19,3 +19,7 @@ Zaawansowana obsługa SVN'a, współtworzenie projektu. Obsługa poprzednich wer
 ### Lista 4.
 
 Zaawansowana obsługa GIT'a, współtworzenie projektu. Konwersja repozytorium z SVN na GIT.
+
+### Lista 5.
+
+CTF (capture the flag) w repozytorium GIT. ***(lista dodatkowa)***
