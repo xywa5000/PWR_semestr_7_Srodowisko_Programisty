@@ -17,8 +17,9 @@ temp_file=$(mktemp)
 
 # Znajdowanie wszystkich plików i zapisywanie statystyk
 find "$1" -type f | while read -r file; do
-    tr -cs '[:alpha:]' '[\n*]' < "$file" | sort -u | while read -r word; do
+    tr -cs '[:alpha:]' '[\n*]' < "$file" | grep -E '[[:alpha:]]+' | sort -u | while read -r word; do
         grep -Hn "\b$word\b" "$file" | while read -r line; do
+            line=${line%$'\r'}
             echo "$word: $line" >> "$temp_file"
         done
     done
