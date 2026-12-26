@@ -6,70 +6,68 @@ if [ "$#" -ne 3 ]; then
     exit 1
 fi
 
-# Pobranie argumentów
-r1=$1          # Pierwsza rewizja SVN
-r2=$2          # Ostatnia rewizja SVN
-svn_url=$3     # URL katalogu SVN
-base_name=$(basename "$svn_url")
-
-svn_repo_dir=$(pwd)/$base_name
-git_repo_dir=$(pwd)/"git_repo"
-main_dir=$(pwd)
-
-svn_repo_short=$base_name
-git_repo_short="git_repo"
+r1=$1
+r2=$2
+svn_url=${3%/}
 
 # Sprawdzenie poprawności zakresu rewizji
+if ! [[ "$r1" =~ ^[0-9]+$ && "$r2" =~ ^[0-9]+$ ]]; then
+    echo "Błąd: r_1 i r_2 muszą być liczbami całkowitymi nieujemnymi"
+    exit 1
+fi
+
 if [ "$r1" -gt "$r2" ]; then
     echo "Błąd: r_1 musi być mniejsze lub równe r_2"
     exit 1
 fi
 
-# Tworzenie folderu na repozytorium GIT
-if [ -d "$git_repo_dir" ]; then
+repo_name=$(basename "$svn_url")
+git_repo_dir="$(pwd)/$repo_name"
+
+if [ -e "$git_repo_dir" ]; then
     echo "Błąd: Katalog $git_repo_dir już istnieje"
     exit 1
 fi
 
-# Tworzenie repozytorium GIT
-mkdir "$git_repo_dir"
-cd "$git_repo_dir" || { echo "Błąd: Nie można przejść do katalogu $git_repo_dir"; exit 1; }
-git init > /dev/null
+tmp_dir=$(mktemp -d)
+trap 'rm -rf "$tmp_dir"' EXIT
 
-# Pętla przechodząca po wszystkich podanych rewizjach
-for ((rev=r1; rev<=r2; rev++)); do
+# Pobranie listy rewizji, które zmieniały wskazany katalog w zakresie [r1, r2]
+if ! svn_log_q=$(svn log -q -r "$r1:$r2" "$svn_url"); then
+    echo "Błąd: Nie udało się pobrać historii SVN dla $svn_url"
+    exit 1
+fi
 
-    cd $main_dir
-    rm -r $svn_repo_short/ > /dev/null 2>&1
+revs=$(echo "$svn_log_q" | awk '/^r[0-9]+ / { sub(/^r/, "", $1); print $1 }')
 
+# Inicjalizacja repozytorium GIT z gałęzią master
+mkdir -p "$git_repo_dir"
+git -C "$git_repo_dir" init -b master > /dev/null || exit 1
+
+for rev in $revs; do
     echo "Przetwarzanie rewizji: $rev"
-    if ! svn export --force -r $rev "$svn_url" "$svn_repo_short" > /dev/null 2>&1; then
+    export_dir="$tmp_dir/export"
+    rm -rf "$export_dir"
+
+    if ! svn export --force -r "$rev" "$svn_url" "$export_dir" > /dev/null; then
         echo "Błąd: Nie udało się wyeksportować rewizji $rev"
+        exit 1
+    fi
+
+    # Synchronizacja stanu katalogu z wykluczeniem .git, .svn oraz .gitignore
+    rsync -a --delete --exclude=".git" --exclude=".svn" --exclude=".gitignore" "$export_dir/" "$git_repo_dir/" || exit 1
+
+    # Pobranie czystego komunikatu rewizji SVN (bez nagłówka i separatorów)
+    log_message=$(svn log -r "$rev" "$svn_url" | sed '1,3d;$d')
+
+    git -C "$git_repo_dir" add --all
+    if git -C "$git_repo_dir" diff --cached --quiet; then
+        echo "Brak zmian plików w rewizji $rev — pominięto commit"
         continue
     fi
 
-    # Synchronizacja SVN z GIT
-    rsync -acv --delete --exclude=".git/" $svn_repo_short/ $git_repo_short/ > /dev/null
-
-    # Pobieranie i edycja wiadomości z commita w SVN
-    log_message=$(svn log -r $rev "$svn_url" 2>/dev/null)
-    if [ -z "$log_message" ]; then
-        log_message="Brak wiadomości dla rewizji $rev"
+    if ! git -C "$git_repo_dir" commit --allow-empty-message -m "$log_message" > /dev/null; then
+        echo "Błąd: Nie udało się utworzyć commita dla rewizji $rev"
+        exit 1
     fi
-    log_message=$(echo "$log_message" | sed 's/\([[:space:]]*\)-\{6,\}[[:space:]]*/\n/g')
-
-    cd $git_repo_dir
-
-    # Zatwierdzanie zmian w GIT
-    git add --all
-    git add -u
-    git status
-
-    if ! git commit -m "[SVN $rev] $log_message" > /dev/null; then
-        echo -e "Brak zmian w rewizji $rev \n"
-        continue
-    fi
-
 done
-
-exit 0
