@@ -1,13 +1,19 @@
 #!/bin/bash
 
 # Sprawdzenie, czy podano argument (ścieżkę do katalogu)
-if [ -z "$1" ]; then
+if [ $# -ne 1 ]; then
   echo "Użycie: $0 <ścieżka do katalogu>"
   exit 1
 fi
 
 # Przypisanie ścieżki do katalogu z argumentu
 DIR="$1"
+
+# Sprawdzenie, czy podana ścieżka jest katalogiem
+if [ ! -d "$DIR" ]; then
+  echo "Błąd: $DIR nie jest katalogiem"
+  exit 1
+fi
 
 # Funkcja do sprawdzania powtarzających się słów w linii
 check_line() {
@@ -18,7 +24,8 @@ check_line() {
   declare -A word_count
 
   # Iteracja przez słowa w linii
-  for word in $line; do
+  read -ra words <<< "$line"
+  for word in "${words[@]}"; do
     ((word_count["$word"]++))
   done
 
@@ -38,7 +45,8 @@ check_line() {
 
 # Znajdowanie plików i iteracja przez każdy plik regularny
 find "$DIR" -type f | while read -r file; do
-  while IFS= read -r line; do
+  while IFS= read -r line || [ -n "$line" ]; do
+    line=${line%$'\r'}
     check_line "$line" "$file"
   done < "$file"
 done
